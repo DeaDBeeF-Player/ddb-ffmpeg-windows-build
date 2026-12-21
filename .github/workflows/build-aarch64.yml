@@ -1,0 +1,28 @@
+name: Build FFmpeg for Windows (aarch64 host)
+
+on: [ push, pull_request, workflow_dispatch ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Cross-compile FFmpeg for Windows x86_64 on Linux aarch64
+    runs-on: ubuntu-24.04-arm
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Install dependencies
+      env:
+        DEBIAN_FRONTEND: noninteractive
+      run: |
+        sudo apt-get -qq update
+        sudo apt-get install -y -qq curl ca-certificates xz-utils make nasm zip gcc libc6-dev
+    - name: Build
+      run: ./build.sh
+    - name: Upload Github artifact
+      uses: actions/upload-artifact@v7
+      with:
+        name: ddb-ffmpeg-windows-latest.zip
+        path: out/ffmpeg-*-windows-x86_64.zip
+        if-no-files-found: error
