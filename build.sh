@@ -38,9 +38,12 @@ TOOLCHAIN_DIR="$WORK_DIR/llvm-mingw" # kept between runs
 SRC_DIR="$WORK_DIR/src"              # recreated every run
 BUILD_DIR="$WORK_DIR/build"          # recreated every run
 PREFIX="$WORK_DIR/prefix"            # recreated every run
-PKG_NAME="ffmpeg-${FFMPEG_VERSION}-windows-x86_64"
+PKG_NAME="ffmpeg-${FFMPEG_VERSION}-windows-x86_64" # the folder in the zip
 STAGE_DIR="$WORK_DIR/stage/$PKG_NAME" # recreated every run
-ZIP_PATH="$OUT_DIR/$PKG_NAME.zip"
+# The zip has a fixed name, without the version (the version is in the folder name and in BUILDINFO.txt), and it is the
+# name of the CI artifact too: a consumer always gets ddb-ffmpeg-windows-latest.zip, however the artifact is downloaded
+ZIP_NAME="ddb-ffmpeg-windows-latest.zip"
+ZIP_PATH="$OUT_DIR/$ZIP_NAME"
 
 log() { printf '\n==> %s\n' "$*"; }
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }

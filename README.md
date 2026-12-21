@@ -9,8 +9,8 @@ the flags on purpose.
 
 ## Output
 
-`out/ffmpeg-<ffmpeg version>-windows-x86_64.zip`, e.g. `ffmpeg-9.1-windows-x86_64.zip`. It unpacks to a single
-top folder with the same name (without `.zip`):
+`out/ddb-ffmpeg-windows-latest.zip`: the name is fixed and has no version, and it is also the name of the CI artifact.
+The version is in the folder the zip unpacks to, `ffmpeg-<ffmpeg version>-windows-x86_64/`, and in `BUILDINFO.txt`:
 
 ```
 ffmpeg-9.1-windows-x86_64/
@@ -129,10 +129,11 @@ Version and checksum variables are at the top of `build.sh`:
 ## CI and consuming the zip
 
 `.github/workflows/build-x86_64.yml` (ubuntu-latest) and `.github/workflows/build-aarch64.yml` (ubuntu-24.04-arm)
-install the prerequisites, run `./build.sh` and upload `out/ffmpeg-*-windows-x86_64.zip` as the artifact
-**`ddb-ffmpeg-windows-latest.zip`** (same artifact name in both workflows; both produce the same x86_64 Windows
-build, only the build host differs). Because the name does not contain the version, other workflows can always
-fetch the latest successful build of `master`; choose the host with the `workflow` input:
+install the prerequisites, run `./build.sh` and upload `out/ddb-ffmpeg-windows-latest.zip` as the artifact with the
+same name, **`ddb-ffmpeg-windows-latest.zip`** (the same in both workflows; both produce the same x86_64 Windows
+build, only the build host differs). The file and the artifact have the same name on purpose. Because the name does
+not contain the version, other workflows can always fetch the latest successful build of `master`; choose the host
+with the `workflow` input:
 
 ```yaml
     - name: Download FFmpeg for Windows
@@ -145,7 +146,7 @@ fetch the latest successful build of `master`; choose the host with the `workflo
         path: ffmpeg-dl
 ```
 
-GitHub wraps the uploaded file in its own zip, so the download is a zip containing
-`ffmpeg-<version>-windows-x86_64.zip`, which unpacks to the `ffmpeg-<version>-windows-x86_64/` folder
-(i.e. unzip twice: first the downloaded artifact, then the inner `ffmpeg-*-windows-x86_64.zip`; actions that
-download artifacts may already have done the first step for you).
+GitHub wraps every uploaded artifact in a zip. The download action extracts it, so `ffmpeg-dl/` then has
+`ddb-ffmpeg-windows-latest.zip`, the zip built by `build.sh`, which unpacks to the `ffmpeg-<version>-windows-x86_64/`
+folder. Where an artifact is stored as a file under its artifact name without being extracted, extract it once, so that
+the file of the same name is the zip built by `build.sh`.
