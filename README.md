@@ -131,7 +131,8 @@ Version and checksum variables are at the top of `build.sh`:
 `.github/workflows/build-x86_64.yml` (ubuntu-latest) and `.github/workflows/build-aarch64.yml` (ubuntu-24.04-arm)
 install the prerequisites, run `./build.sh` and upload `out/ddb-ffmpeg-windows-latest.zip` as the artifact with the
 same name, **`ddb-ffmpeg-windows-latest.zip`** (the same in both workflows; both produce the same x86_64 Windows
-build, only the build host differs). The file and the artifact have the same name on purpose. Because the name does
+build, only the build host differs). `build-x86_64.yml` runs on every push and pull request; `build-aarch64.yml`
+runs only when started manually (workflow_dispatch), so its latest successful build may be older. The file and the artifact have the same name on purpose. Because the name does
 not contain the version, other workflows can always fetch the latest successful build of `master`; choose the host
 with the `workflow` input:
 
@@ -140,7 +141,7 @@ with the `workflow` input:
       uses: dawidd6/action-download-artifact@v6
       with:
         repo: <owner>/ddb-ffmpeg-windows-build
-        workflow: build-x86_64.yml        # or build-aarch64.yml for aarch64 runners
+        workflow: build-x86_64.yml
         name: ddb-ffmpeg-windows-latest.zip
         branch: master
         path: ffmpeg-dl
